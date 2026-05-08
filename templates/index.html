@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Rutas México</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            background: #ff7e5f;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #eb6750;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1> Rutas México</h1>
+
+    <select id="origen">
+        <option>JILOYORK</option>
+        <option>QUERETARO</option>
+        <option>SAN LUIS POTOSI</option>
+        <option>ZACATECAS</option>
+        <option>GUADALAJARA</option>
+        <option>TAMAULIPAS</option>
+        <option>MORELOS</option>
+        <option>CDMX</option>
+        <option>MONTERREY</option>
+        <option>HIDALGO</option>
+    </select>
+
+    <select id="destino">
+        <option>MONTERREY</option>
+        <option>CDMX</option>
+        <option>GUADALAJARA</option>
+        <option>ZACATECAS</option>
+        <option>SAN LUIS POTOSI</option>
+        <option>QUERETARO</option>
+        <option>JILOYORK</option>
+        <option>TAMAULIPAS</option>
+        <option>MORELOS</option>
+        <option>HIDALGO</option>
+    </select>
+
+    <button onclick="buscarRuta()">Buscar Ruta</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+async function buscarRuta() {
+    let origen = document.getElementById("origen").value;
+    let destino = document.getElementById("destino").value;
+
+    let response = await fetch("/buscar", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ origen, destino })
+    });
+
+    let data = await response.json();
+
+    let resultado = document.getElementById("resultado");
+
+    if (data.ruta) {
+        resultado.innerText = "Ruta: " + data.ruta.join(" → ");
+    } else {
+        resultado.innerText = "❌ No hay ruta disponible";
+    }
+}
+</script>
+</body>
+</html>
